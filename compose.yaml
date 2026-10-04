@@ -1,15 +1,17 @@
 services:
   web:
-    build:
-      context: .
-      platforms:
-        - linux/amd64
+    build: .
     image: denpaio/phateio:latest
+    platform: linux/amd64
     container_name: phateio
     ports:
       - "127.0.0.1:3030:3000"
-    env_file:
-      - production.env
+    env_file: production.env
     cpus: 0.5
     mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     restart: always
