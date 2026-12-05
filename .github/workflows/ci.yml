@@ -13,9 +13,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Pinned to ubuntu-24.04: ubuntu-26.04's GCC rejects pg 0.18.4's implicit
+# function declarations, so the gem no longer builds on ubuntu-latest.
 jobs:
   lint:
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 10
 
     steps:
@@ -39,7 +41,7 @@ jobs:
         run: bundle exec rubocop
 
   test:
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 20
 
     services:
