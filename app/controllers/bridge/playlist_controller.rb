@@ -29,8 +29,11 @@ class Bridge::PlaylistController < ApplicationController
     if secret_key != $BRIDGE_SECRET_KEY
       render nothing: true, status: :forbidden and return
     end
-    track = Track.where(szhash: szhash).first
-    track_id = request.POST[:id] || track.id
+    # ruby-shout-app sends a blank id when it falls back to its local BGM.
+    id = request.POST[:id]
+    track = id.present? ? Track.find_by(id: id) : Track.find_by(szhash: szhash.presence)
+    render nothing: true, status: :unprocessable_entity and return if track.nil?
+    track_id = track.id
     Playlist.where.not(playedtime: Time.at(0).utc).destroy_all
     playlist = Playlist.find_or_create_by!(track_id: track_id)
     playlist.with_lock do
