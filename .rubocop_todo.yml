@@ -316,6 +316,7 @@ Rails/HasManyOrHasOneDependent:
 # Include: spec/**/*, test/**/*
 Rails/HttpPositionalArguments:
   Exclude:
+    - 'test/controllers/bridge/playlist_controller_test.rb'
     - 'test/controllers/bridge/tracks_controller_test.rb'
     - 'test/controllers/catalogs_controller_test.rb'
     - 'test/controllers/errors_controller_test.rb'
@@ -453,6 +454,7 @@ Style/GlobalVars:
     - 'app/controllers/tracks/images_controller.rb'
     - 'app/models/track.rb'
     - 'app/models/track_migration.rb'
+    - 'test/controllers/bridge/playlist_controller_test.rb'
 
 # Offense count: 4
 # Configuration parameters: MinBodyLength.
