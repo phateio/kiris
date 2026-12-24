@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-> **Editing this file:** Consider the whole document before changing it — the right section, the right wording, the most essential form for every sentence. **Length limit: 200 lines** — trim or consolidate before adding.
+> **Editing this file:** Consider the whole document before changing it — the right section, the right wording, the most essential form for every sentence. **Length limit: 30,000 characters (`wc -m`)** — over it, first delete what is stale or derivable from the code, then move task-specific detail to a file read on demand; never abbreviate or join lines to fit.
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
