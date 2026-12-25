@@ -78,18 +78,21 @@ Follow this shape for new admin/upload resources. Also:
   `resources :tracks` routes `index` (`TracksController` has only `show`); under `admin`,
   `resources :images` routes `new`/`edit`/`destroy`, and `:playlist` and `:tracks` each route `show`.
 
-**The entire write surface fits in one paragraph.** Anonymous writes reach exactly three endpoints:
-`POST /request` (song requests — the only live listener-facing write), `POST /login` and
-`PATCH /preferences`. Every other write sits under `/admin/*` behind `authenticate` (access ≥ 5) or
-`/bridge/*` behind the `secret_key` check. `upload/`, `tracks/:id/images`, `tracks/:id/lyrics` and
-`/catalog` are read-only views of data that can no longer be created through the web UI.
+**The entire write surface fits in one paragraph.** Two anonymous endpoints write to the database:
+`POST /request` (song requests — the only live listener-facing write), and `GET /bridge/randlist`
+(alias `/kernel/randlist`), which checks no key and touches the returned track's `updated_at`.
+`POST /login`, `GET /logout` and `PATCH /preferences` write only the session. Every other write sits
+under `/admin/*` behind `authenticate` (access ≥ 5) or `/bridge/*` behind the `secret_key` check.
+`upload/`, `tracks/:id/images`, `tracks/:id/lyrics` and `/catalog` are read-only views of data that
+can no longer be created through the web UI.
 
 ## Authentication
 
 Session-based and hand-rolled. **There is no Devise, and `Member` is a completely empty model** —
 `MembersController#login` queries it directly and hashes with `Digest::SHA1(Digest::MD5(password))`.
 Login sets `session[:identity] / [:nickname] / [:access]`; `ApplicationController#load_config!` reads
-them back into `@identity`, `@nickname`, `@access` (defaulting to `0`). The admin gate is
+`[:nickname]` and `[:access]` back into `@nickname` and `@access` (defaulting to `0`); `@identity` is
+`session.id`, not the member's identity, and `session[:identity]` is never read. The admin gate is
 `before_action :authenticate`, used by the four `app/controllers/admin/*` controllers and nowhere else.
 
 `ApplicationController#authenticate` (`application_controller.rb:67`) is one line:
@@ -145,8 +148,9 @@ Two locks guard this path — Redis/cache lock for read rebuilds, DB row lock fo
   columns with no association behind them — frozen at their last values; don't read or "repair" them.
 - `SharedMethods#normalize_values` strips every String attribute in `before_validation`; `Track` also
   normalises its comma-joined `tags`.
-- `Image` accepts only `//i.imgur.com/…` URLs (protocol stripped) with sources from
-  Pixiv/piapro/NicoSeiga, and `cdn_url` rewrites them onto the app's own `/imgur/:id` proxy.
+- `Image` accepts only `//i.imgur.com/…` URLs (protocol stripped) unless `verified` is true, as the
+  pixiv rake task sets it and an admin import can; a source, if given, must be Pixiv/piapro/NicoSeiga.
+  `cdn_url` rewrites only imgur URLs, onto the app's own `/imgur/:id` proxy.
 
 ## Views: ERB *and* Slim
 
@@ -179,7 +183,13 @@ Enabling clustered mode means uncommenting both lines *and* raising the memory l
 
 ```bash
 docker compose build
+```
+
+```bash
 docker compose up -d
+```
+
+```bash
 docker compose run --rm web bundle exec rake db:migrate
 ```
 
