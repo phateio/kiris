@@ -204,6 +204,6 @@ docker compose run --rm web bundle exec rake db:migrate
 - Locales are `en`, `ja`, `zh-Hans`, `zh-Hant`. `ApplicationController` maps `zh-TW/HK/MO` → `zh-Hant`
   and `zh-CN/SG/MY` → `zh-Hans`. `README.md` still links a localeapp project, but the gem and its
   config are long gone — hand-edit `config/locales/*.yml` freely; nothing will sync over it.
-- `README.rdoc` is a 2015 stock Rails stub; `CONTRIBUTING.md` is deprecated; `README.md` is the live doc.
+- `README.rdoc` is a 2015 stock Rails stub; `README.md` is the live doc.
 - The only project rake tasks: `tracks:create_or_update_by_utaitedb` and `images:create_or_update_from_pixiv`
   (`lib/tasks/`). Both call third-party APIs live and write to the database — don't run them casually.
