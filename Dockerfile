@@ -17,7 +17,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY . .
-RUN bundle exec rake assets:precompile
+RUN RAILS_GROUPS=assets bundle exec rake assets:precompile
+
+# glibc otherwise gives each Puma thread its own malloc arena, which holds on to freed memory.
+ENV MALLOC_ARENA_MAX=2
 
 EXPOSE 3000
 CMD ["bundle", "exec", "puma"]

@@ -20,8 +20,6 @@ end
 gem 'dotenv-rails'
 # Use Puma as the app server
 gem 'puma'
-# Use pry-rails for pry initializer
-gem 'pry-rails'
 # Use Redis for in-memory key-value data store
 gem 'redis'
 # Use redis-rails for Rails cache store
@@ -36,19 +34,28 @@ gem 'slim-rails'
 gem 'ransack'
 # Use HTTParty as an HTTP client
 gem 'httparty'
-# Use fog-google for Google Cloud Platform
-gem 'fog-google'
+# Use fog-google for Google Cloud Platform (loaded by the images rake task)
+gem 'fog-google', require: false
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'rails', '~> 4.2.5'
 # Use postgresql as the database for Active Record
 gem 'pg', '~> 0.15'
-# Use SCSS for stylesheets
-gem 'sass-rails', '~> 5.0'
-# Use Uglifier as compressor for JavaScript assets
-gem 'uglifier', '>= 1.3.0'
-# Use CoffeeScript for .coffee assets and views
-gem 'coffee-rails', '~> 4.1.0'
+
+# Needed only to compile assets, so the production server never loads them
+group :assets do
+  # Use SCSS for stylesheets
+  gem 'sass-rails', '~> 5.0'
+  # Use Uglifier as compressor for JavaScript assets
+  gem 'uglifier', '>= 1.3.0'
+  # Use CoffeeScript for .coffee assets and views
+  gem 'coffee-rails', '~> 4.1.0'
+  # Use Foundation as UI framework
+  gem 'foundation-rails'
+  # Use Font Awesome for vector icons
+  gem 'font-awesome-sass'
+end
+
 # See https://github.com/rails/execjs#readme for more supported runtimes
 # gem 'therubyracer', platforms: :ruby
 
@@ -84,11 +91,6 @@ gem 'coderay'
 # Use http_accept_language help detect the users preferred language
 gem 'http_accept_language'
 
-# Use Foundation as UI framework
-gem 'foundation-rails'
-# Use Font Awesome for vector icons
-gem 'font-awesome-sass'
-
 source 'https://rails-assets.org' do
   # Use jPlayer for HTML5 Audio
   gem 'rails-assets-jplayer'
@@ -101,6 +103,8 @@ end
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug'
+  # Use pry-rails for pry initializer
+  gem 'pry-rails'
 end
 
 group :development do
