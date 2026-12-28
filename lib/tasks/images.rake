@@ -1,3 +1,5 @@
+require 'fog/google'
+
 namespace :images do
   desc 'Create or update images from pixiv.net'
   task create_or_update_from_pixiv: :environment do

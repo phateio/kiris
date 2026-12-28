@@ -4,7 +4,8 @@ require 'rails/all'
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
-Bundler.require(*Rails.groups)
+# Production loads the :assets group only while precompiling (RAILS_GROUPS=assets).
+Bundler.require(*Rails.groups(assets: %w[development staging test]))
 
 module Kiris
   class Application < Rails::Application
